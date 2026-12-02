@@ -18,6 +18,12 @@ Versión V1-8-16 22/9/2026
 Version V1.9.6 25/9/2026
 Versión V1-9-10 2/12/2026
 Versión V1-9-11 2/12/2026
+Versión V1-9-12 2/12/2026
+
+## 🆕 Novedades V1-9-12
+
+- **AIS:** ahora también muestra barcos Clase B (veleros y lanchas), reconecta al volver a la carta, recuerda los barcos vistos en la última hora (atenuados si hace más de 15 min) y el botón AIS tiene un contador de barcos.
+- **Radar Ezeiza:** si el SMN no está publicando imágenes, la tarjeta lo avisa como "Fuera de servicio (SMN)" en vez de un error de conexión.
 
 ## 🆕 Novedades V1-9-11
 
