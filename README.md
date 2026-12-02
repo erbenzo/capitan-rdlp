@@ -17,6 +17,15 @@ Versión V1-8-5 28/6/2026
 Versión V1-8-16 22/9/2026
 Version V1.9.6 25/9/2026
 Versión V1-9-10 2/12/2026
+Versión V1-9-11 2/12/2026
+
+## 🆕 Novedades V1-9-11
+
+- **Nubosidad Buenos Aires 72h:** gráfico nuevo al final del Tablero, con nubes altas, medias y bajas, estado del cielo (espléndido, cúmulos, estratos, niebla, lluvia), tormentas/cumulonimbus y paso de frentes fríos. Tocando el gráfico se ve el detalle de cada hora.
+- **Marea en San Isidro:** desde 2 m se muestra en rojo y negrita, con aviso de crecida.
+- **Carta:** las boyas mantienen su color en modo navegación nocturna; la pantalla no se apaga mientras la carta está abierta.
+- **Zona CANAL:** ahora va de las boyas verdes a las rojas, con 10 m de margen en KM 20,2–21 y 20 m en el resto, y una curva de respeto a 20 m de la boya Banco Sur.
+- **Boyado UNEN actualizado:** KM 23 Verde nueva, 4 señales más, posiciones corregidas y Banco W retirada.
 
 ## 🆕 Novedades V1-9-10
 
