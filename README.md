@@ -19,6 +19,12 @@ Version V1.9.6 25/9/2026
 Versión V1-9-10 2/12/2026
 Versión V1-9-11 2/12/2026
 Versión V1-9-12 2/12/2026
+Versión V1-9-13 3/12/2026
+
+## 🆕 Novedades V1-9-13
+
+- **Manual actualizado** con todas las novedades desde la 1.9.7 (sección Novedades, Nivel del río INA, Nubosidad 72h, Radar y mapa de viento).
+- **Mareógrafo CNSI validado:** si la lectura es vieja, está fuera de rango o no coincide con el SHN (por ejemplo, un nivel negativo en plena crecida) se descarta y se usa SHN/INA. Corrige la falsa alerta "Nivel bajo -2.61 m" del 2-3/12/2026.
 
 ## 🆕 Novedades V1-9-12
 
