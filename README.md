@@ -20,6 +20,12 @@ Versión V1-9-10 2/12/2026
 Versión V1-9-11 2/12/2026
 Versión V1-9-12 2/12/2026
 Versión V1-9-13 3/12/2026
+Versión V1-9-14 3/12/2026
+
+## 🆕 Novedades V1-9-14
+
+- **AIS sin datos:** si la app está conectada pero no llega ningún barco durante 5 minutos, aparece el aviso "AIS sin datos: falla del servicio aisstream". Explica que las antenas de aisstream en la zona están caídas y que no es una falla de la app. El botón AIS queda con borde naranja mientras dure la falla.
+- **Ver en MarineTraffic:** antes de abrirlo, la app avisa que al salir de la carta deja de seguir la posición. MarineTraffic se abre centrado en la zona del mapa.
 
 ## 🆕 Novedades V1-9-13
 
