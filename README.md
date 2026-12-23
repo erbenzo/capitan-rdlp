@@ -21,6 +21,13 @@ Versión V1-9-11 2/12/2026
 Versión V1-9-12 2/12/2026
 Versión V1-9-13 3/12/2026
 Versión V1-9-14 3/12/2026
+Versión V1-9-15 22/12/2026
+
+## 🆕 Novedades V1-9-15
+
+- **Tarjeta inicial única:** el semáforo, la causa principal y las demás alertas activas van en una sola tarjeta, sin repetirse (antes eran dos carteles).
+- **Texto y semáforo coherentes:** si la precaución es por caída de presión, poca visibilidad, bajante o norte persistente con calor húmedo, el título lo dice.
+- **Niebla:** ya no se pronostica por la humedad de la lluvia, y no llega a "probable" si el modelo da más de 10 km de visibilidad.
 
 ## 🆕 Novedades V1-9-14
 
