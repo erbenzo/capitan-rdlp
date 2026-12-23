@@ -22,6 +22,13 @@ Versión V1-9-12 2/12/2026
 Versión V1-9-13 3/12/2026
 Versión V1-9-14 3/12/2026
 Versión V1-9-15 22/12/2026
+Versión V1-9-16 23/12/2026
+
+## 🆕 Novedades V1-9-16
+
+- **Radioavisos SHN:** adaptado al nuevo sistema del SHN; los avisos vigentes se leen de su API (`api.shn.gob.ar/radioavisos/vigentes/RDP`), vía el Worker `rdlp-cors`. Al tocar un aviso se ve su texto completo.
+- **Si falla la lectura:** cartel rojo y última lista real leída, con su fecha. Se eliminó la lista fija de mayo 2026.
+- **Clasificación:** obstrucciones y restos a flor de agua pasan a Crítico; señales faltantes, a la deriva o fuera de servicio, tiro y buceo, a Precaución.
 
 ## 🆕 Novedades V1-9-15
 
