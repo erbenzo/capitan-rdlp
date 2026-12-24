@@ -474,12 +474,12 @@ html[data-theme="nav"] #cp-btn-mob{background:#7a0000;border-color:#cc0000;color
 #cp-mob{display:none;position:absolute;left:0;right:0;top:48px;z-index:1200;background:#b71c1c;color:#fff;font-family:var(--ft);box-shadow:0 2px 10px rgba(0,0,0,.45)}
 #chart-wrap.mob-on #cp-mob{display:block}
 html[data-theme="nav"] #cp-mob{background:#2a0000;color:#ff9d9d}
-.mob-n{display:flex;align-items:center;gap:10px;height:56px;padding:0 8px 0 10px}
+.mob-n{display:flex;align-items:center;gap:8px;height:56px;padding:0 8px;overflow:hidden}
 .mob-n>div{flex:1 1 auto}
-.mob-n small{display:block;font-size:10px;font-weight:600;line-height:1.2}
-.mob-n b{font-family:var(--mn);font-size:21px;line-height:1.15;white-space:nowrap}
+.mob-n small{display:block;font-size:10px;white-space:nowrap;font-weight:600;line-height:1.2}
+.mob-n b{font-family:var(--ft);font-variant-numeric:tabular-nums;font-size:21px;line-height:1.15;white-space:nowrap}
 #mob-arrow{width:34px;height:34px;flex:none}
-#mob-end{flex:none;width:84px;min-height:44px;border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;font-family:var(--ft);font-size:13px;font-weight:700;line-height:1.1;cursor:pointer}
+#mob-end{flex:none;width:80px;min-height:44px;border-radius:8px;border:2px solid currentColor;background:transparent;color:inherit;font-family:var(--ft);font-size:13px;font-weight:700;line-height:1.1;cursor:pointer}
 #mob-msg{font-size:12px;font-weight:700;background:#ffca28;color:#222;padding:0 6px;text-align:center;height:22px;line-height:22px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mob-msg:empty{display:none}
 .drv-lbl{position:absolute;top:37px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#a33c00;border:1.5px solid #e65100;border-radius:6px;padding:2px 7px;font:700 12px var(--ft)}
@@ -10108,6 +10108,10 @@ function cpMobDraw(){
     $('mob-arrow').style.visibility=cpLastKt>=0.5?'visible':'hidden';
     $('mob-arrow').style.transform='rotate('+((b-cpLastHdg+360)%360)+'deg)';
   }else{$('mob-brg').textContent='---°';$('mob-d').textContent='--';$('mob-arrow').style.visibility='hidden';}
+  // Los numeros se achican si hace falta, para que Finalizar no quede cortado
+  var row=document.querySelector('#cp-mob .mob-n'),bs=row.querySelectorAll('b'),fs=21;
+  bs.forEach(function(x){x.style.fontSize=fs+'px';});
+  while(fs>13&&row.scrollWidth>row.clientWidth){fs--;bs.forEach(function(x){x.style.fontSize=fs+'px';});}
   cpDrvDraw();
   var el=Math.floor((Date.now()-cpMob.t)/1000);
   cpMobMsg([cpMob.demo?'DEMO':'',fresh?'':(age===null?'Esperando posición del GPS':'GPS sin actualizar hace '+age+' s'),

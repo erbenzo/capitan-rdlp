@@ -1,7 +1,7 @@
 // Capitan RioPla - uso sin conexion (v1.9.17)
 // Guarda la app, sus librerias y la carta ya vista. NO guarda respuestas de viento,
 // marea, METAR ni radioavisos: la app maneja su propio cache y muestra su antiguedad.
-const APP = 'rdlp-app-v1917', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
+const APP = 'rdlp-app-v1917b', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
@@ -36,7 +36,8 @@ self.addEventListener('fetch', e => {
 // La pagina: primero la red (para recibir versiones nuevas); si tarda mas de 4 s o falla, la guardada
 async function page(e) {
   const c = await caches.open(APP);
-  const net = fetch(e.request).then(async r => { if (r.ok) await c.put('./index.html', r.clone()); return r; });
+  // no-cache: consulta siempre al servidor, para no guardar una version vieja
+  const net = fetch(new Request(e.request.url, { cache: 'no-cache' })).then(async r => { if (r.ok) await c.put('./index.html', r.clone()); return r; });
   e.waitUntil(net.catch(() => {}));
   const saved = await c.match('./index.html');
   if (!saved) return net;
