@@ -27,6 +27,7 @@ Versión V1-9-18 24/12/2026
 ## 🆕 Novedades V1-9-18
 
 - Pantalla siempre encendida también en navegadores que niegan el bloqueo, en la carta y en el Tablero.
+- Alarma de canal: solo entre KM 20,2 y KM 24; suena apenas se activa si el barco ya está al costado.
 
 ## Novedades V1-9-17
 

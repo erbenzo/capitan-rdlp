@@ -7078,22 +7078,13 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   <h3>Indicador en el databar</h3>
   <table class="ref-table">
     <tr><th>Estado CANAL</th><th>Significado</th></tr>
-    <tr>
-      <td><span style="color:var(--sf);font-family:var(--mn);font-weight:700">DENTRO</span></td>
-      <td>El barco está dentro del corredor del canal costanero. Sin acción requerida.</td>
-    </tr>
-    <tr>
-      <td><span style="color:var(--wr);font-family:var(--mn);font-weight:700">AFUERA</span></td>
-      <td>El barco salió del corredor. Puede ser intencional (bordadas) o fuera de ruta.</td>
-    </tr>
-    <tr>
-      <td><span style="color:var(--dg);font-family:var(--mn);font-weight:700">⚠ ALARMA</span></td>
-      <td>El barco está fuera del canal y la alarma visual está activa. El botón CANAL en la carta parpadea en rojo.</td>
-    </tr>
+    <tr><td><span style="color:var(--sf);font-family:var(--mn);font-weight:700">35 m · ✓ Al eje</span></td><td>El barco está dentro del corredor. El número es la distancia a la línea de boyas verdes.</td></tr>
+    <tr><td><span style="color:var(--dg);font-family:var(--mn);font-weight:700">FUERA</span></td><td>El barco está al costado del corredor, entre la KM 20,2 y la KM 24. Suena la alarma y el botón CANAL parpadea en rojo.</td></tr>
+    <tr><td><span style="color:var(--m);font-family:var(--mn);font-weight:700">Sin alarma</span></td><td>El barco está río arriba de la KM 24 o río abajo de la KM 20,2. Ahí la app no vigila: que no suene no quiere decir que sea zona segura.</td></tr>
   </table>
 
   <h3>Botón CANAL en la carta</h3>
-  <p class="section-intro">El botón flotante CANAL en la carta permite activar o desactivar el polígono del corredor y la alarma. El corredor va de la línea de boyas verdes a la de rojas, dejando un margen hacia adentro de cada una (10 m en KM 20,2 y KM 21; 20 m en el resto), así la alarma suena antes de llegar a las boyas. Entre la KM 22 roja y la KM 23, el borde rojo hace una curva suave que pasa a 20 m de la boya Banco Sur. Cuando está activo con verde, el sistema monitorea la posición GPS contra el polígono del canal.</p>
+  <p class="section-intro">El botón flotante CANAL en la carta permite activar o desactivar el polígono del corredor y la alarma. El corredor va de la línea de boyas verdes a la de rojas, dejando un margen hacia adentro de cada una (10 m en KM 20,2 y KM 21; 20 m en el resto), así la alarma suena antes de llegar a las boyas. Entre la KM 22 roja y la KM 23, el borde rojo hace una curva suave que pasa a 20 m de la boya Banco Sur. La alarma vale solo entre la KM 20,2 y la KM 24: río abajo de la primera y río arriba de la segunda no suena. Si se activa con el barco ya al costado, suena enseguida.</p>
 
   <div class="callout callout-tip">
     <div class="callout-icon">💡</div>
@@ -7533,7 +7524,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   <p class="section-intro">Qué cambió en las últimas versiones. El detalle de cada función está en su sección del manual.</p>
   <table class="ref-table">
     <tr><th>Versión</th><th>Qué hay de nuevo</th></tr>
-    <tr><td>1.9.18</td><td><strong>Pantalla encendida:</strong> también en navegadores que niegan el bloqueo, en la carta y en el Tablero. El estado se ve en Acerca de.</td></tr>
+    <tr><td>1.9.18</td><td><strong>Pantalla encendida:</strong> también en navegadores que niegan el bloqueo, en la carta y en el Tablero. El estado se ve en Acerca de. <strong>Alarma de canal:</strong> vale solo entre la KM 20,2 y la KM 24, y suena apenas se activa si el barco ya está al costado.</td></tr>
     <tr><td>1.9.17</td><td><strong>Hombre al agua:</strong> botón nuevo en la carta, con rumbo, distancia, tiempo y deriva estimada. <strong>Fondeo:</strong> la alarma sigue activa al volver al Tablero y avisa si el GPS deja de dar datos. <strong>Sin conexión:</strong> la app abre sin internet, con la carta que ya hayas visto. <strong>GPS:</strong> un corte de señal ya no hace saltar el barco a la posición del demo. En BARCO↑ horizontal, el barco se dibuja en su posición exacta.</td></tr>
     <tr><td>1.9.16</td><td><strong>Radioavisos:</strong> lectura adaptada al sistema nuevo del SHN, con el texto completo de cada aviso. Si no se pueden leer los del SHN, lo avisa en rojo y muestra la última lista leída con su fecha (ya no una lista fija). Obstrucciones y restos a flor de agua pasan a Crítico.</td></tr>
     <tr><td>1.9.15</td><td><strong>Tablero:</strong> una sola tarjeta inicial, sin alertas repetidas. <strong>Niebla:</strong> ya no se pronostica por la humedad de la lluvia, y no llega a "probable" si el modelo da más de 10 km de visibilidad.</td></tr>
@@ -9797,6 +9788,59 @@ function cpToggleCanal(){
     if(cpAxisLine){cpMap.removeLayer(cpAxisLine);cpAxisLine=null;}
     if(cpCorridorPoly){cpMap.removeLayer(cpCorridorPoly);cpCorridorPoly=null;}
   }
+  // v1.9.18: evaluar ya, sin esperar la proxima posicion del GPS
+  cpCanalCheck(cpLastLat,cpLastLon);
+}
+
+// v1.9.18 (Rene): la alarma vale solo entre KM 20,2 y KM 24. Rio abajo de la KM 20,2
+// y rio arriba de la KM 24 no suena; a los costados de ese tramo suena siempre,
+// tambien si CANAL se activa estando ya afuera.
+var CP_CANAL_GATE_UP=4;// indice de la KM 24 en CP_CANAL_AXIS y CP_CANAL_RED
+// 'down' = rio abajo KM 20,2 · 'up' = rio arriba KM 24 · '' = tramo vigilado.
+// Se busca el punto mas cercano del contorno de boyas KM 20,2-KM 24: si cae en una
+// puerta (linea verde-roja de la punta, o sus boyas), el barco esta mas alla de ella.
+function cpCanalBeyond(lat,lon){
+  var k=Math.PI/180*6371000,cx=Math.cos(CP_CANAL_AXIS[0][0]*Math.PI/180);
+  var G=CP_CANAL_AXIS.slice(0,CP_CANAL_GATE_UP+1),Rd=CP_CANAL_RED.slice(0,CP_CANAL_GATE_UP+1).reverse();
+  var P=G.concat(Rd).map(function(p){return[(p[1]-lon)*k*cx,(p[0]-lat)*k];}),n=P.length;
+  var inside=false,dUp=Infinity,dDown=Infinity,dSide=Infinity;
+  for(var i=0;i<n;i++){
+    var a=P[i],b=P[(i+1)%n],ex=b[0]-a[0],ey=b[1]-a[1];
+    if((a[1]>0)!==(b[1]>0)&&0<ex*(0-a[1])/ey+a[0])inside=!inside;
+    var t=Math.max(0,Math.min(1,-(a[0]*ex+a[1]*ey)/(ex*ex+ey*ey)));
+    var d=Math.hypot(a[0]+t*ex,a[1]+t*ey);
+    if(i===CP_CANAL_GATE_UP)dUp=d;else if(i===n-1)dDown=d;else dSide=Math.min(dSide,d);
+  }
+  if(inside)return'';
+  if(Math.min(dUp,dDown)>dSide+0.01)return'';
+  return dUp<dDown?'up':'down';
+}
+function cpCanalCheck(lat,lon){
+  var v=document.getElementById('cp-d-canal-val'),st=document.getElementById('cp-d-canal-st');
+  if(!cpCanalOn||lat===null){
+    cpStopAlarm();
+    v.innerHTML='--<span class="u">m</span>';
+    st.textContent=cpCanalOn?'Sin GPS':'CANAL OFF';st.style.color='';
+    return;
+  }
+  var far=cpCanalBeyond(lat,lon);
+  if(far){
+    cpStopAlarm();
+    v.innerHTML='<span style="color:var(--m)">--</span>';
+    st.textContent='Sin alarma: '+(far==='up'?'río arriba KM 24':'río abajo KM 20,2');
+    st.style.color='var(--m)';
+    return;
+  }
+  var d2=Math.round(cpDistToAxis(lat,lon));
+  if(cpInCorridor(lat,lon)){
+    cpStopAlarm();
+    v.innerHTML=d2+'<span class="u">m</span>';
+    st.textContent='✓ Al eje';st.style.color='var(--sf)';
+  }else{
+    cpStartAlarm();
+    v.innerHTML='<span style="color:var(--dg)">FUERA</span>';
+    st.textContent='+'+d2+'m del eje';st.style.color='var(--dg)';
+  }
 }
 
 function cpInCorridor(lat,lon){
@@ -11287,27 +11331,7 @@ function cpOnPos(pos){
   cpCpaCheck(lat,lon,kt,h);
 
   // Canal
-  if(cpCanalOn){
-    var din=cpInCorridor(lat,lon);
-    var d2=cpDistToAxis(lat,lon);
-    var canalVal=document.getElementById('cp-d-canal-val');
-    var canalSt=document.getElementById('cp-d-canal-st');
-    if(!din){
-      cpStartAlarm();
-      canalVal.innerHTML='<span style="color:var(--dg)">FUERA</span>';
-      canalSt.textContent='+'+Math.round(d2)+'m del eje';
-      canalSt.style.color='var(--dg)';
-    }else{
-      cpStopAlarm();
-      canalVal.innerHTML=Math.round(d2)+'<span class="u">m</span>';
-      canalSt.textContent='✓ Al eje';
-      canalSt.style.color='var(--sf)';
-    }
-  }else{
-    document.getElementById('cp-d-canal-val').innerHTML='--<span class="u">m</span>';
-    document.getElementById('cp-d-canal-st').textContent='CANAL OFF';
-    cpStopAlarm();
-  }
+  cpCanalCheck(lat,lon);
   // ── Alarma de fondeo ──
   if(cpAnchor.active && cpAnchor.lat!==null){
     var dAnc=cpHaversine(lat,lon,cpAnchor.lat,cpAnchor.lon);
@@ -11929,7 +11953,7 @@ function cpApplyBearing(h){
       <div class="about-row"><span class="about-key">Novedades 1.9.2</span><span class="about-val">Fix: Corriente Canal Costanero se cortaba cuando el pronóstico SHN tenía un solo extremo por delante</span></div>
       <div class="about-row"><span class="about-key">Novedades 1.9.3</span><span class="about-val">Boyado y balizas oficiales del SHN (745, símbolos IALA) reemplazan las capas OSM de Mitre/Acceso/Martín García; naufragios ampliados a 275 (catastro oficial + radioavisos); mapa base cambiado a Argenmap IGN (OSM empezó a bloquear el uso gratuito); botón IALA eliminado; centrar barco más visible</span></div>
       <div class="about-row"><span class="about-key">Novedades 1.9.4</span><span class="about-val">Contramaestre: evalúa la hora actual (antes la medianoche) · tendencia de presión con signo correcto · checklist de pampero coherente con el diagnóstico · marea del planificador CNSI → SHN → INA con mínimo por ventana</span></div>
-      <div class="about-row"><span class="about-key">Novedades 1.9.18</span><span class="about-val">Pantalla siempre encendida también en navegadores que niegan el bloqueo, en la carta y en el Tablero</span></div>
+      <div class="about-row"><span class="about-key">Novedades 1.9.18</span><span class="about-val">Pantalla siempre encendida también en navegadores que niegan el bloqueo, en la carta y en el Tablero · Alarma de canal: solo entre KM 20,2 y KM 24, y suena apenas se activa si ya estás al costado</span></div>
       <div class="about-row"><span class="about-key">Novedades 1.9.17</span><span class="about-val">Botón Hombre al agua, con deriva estimada · la alarma de fondeo sigue activa en el Tablero · la app abre sin conexión · un corte del GPS ya no activa el demo · letra corregida</span></div>
       <div class="about-row"><span class="about-key">Novedades 1.9.16</span><span class="about-val">Radioavisos: sistema nuevo del SHN, con texto completo · aviso en rojo si falla la lectura del SHN, sin lista fija · obstrucciones en Crítico</span></div>
       <div class="about-row"><span class="about-key">Novedades 1.9.15</span><span class="about-val">Una sola tarjeta inicial, sin alertas repetidas · niebla: se descarta con lluvia y no llega a "probable" con más de 10 km de visibilidad en el modelo</span></div>
