@@ -7098,7 +7098,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   </table>
 
   <h3>Aviso de boya en la proa</h3>
-  <p class="section-intro">Con la carta abierta, la app proyecta el rumbo y la velocidad del GPS. Si en menos de 60 segundos el barco va a pasar a menos de 15 m de una boya de la franja (KM 20,2 a KM 24) o de la Banco Sur, muestra un aviso naranja. Con menos de 20 segundos pasa a rojo, con un pitido más fuerte. Se apaga al corregir el rumbo; al tocarlo se silencia solo esa boya. No hace falta activar CANAL. A menos de 1 nudo no avisa. El GPS del celular puede errar de 5 a 10 m y la boya se mueve con su cadena: no reemplaza mirar.</p>
+  <p class="section-intro">Con la carta abierta, la app proyecta el rumbo y la velocidad del GPS. Si en menos de 60 segundos el barco va a pasar a menos de 15 m de una boya de la franja (KM 20,2 a KM 24) o de la Banco Sur, muestra un aviso naranja. Con menos de 20 segundos pasa a rojo, con un pitido más fuerte. Se apaga al corregir el rumbo; al tocarlo se silencia solo ese aviso: si el barco sigue hacia la boya, el rojo suena igual, y si vuelve a apuntarle, avisa de nuevo. No hace falta activar CANAL. A menos de 1 nudo no avisa. El GPS del celular puede errar de 5 a 10 m y la boya se mueve con su cadena: no reemplaza mirar.</p>
 
   <h3>Botón CANAL en la carta</h3>
   <p class="section-intro">El botón flotante CANAL en la carta permite activar o desactivar el polígono del corredor y la alarma. El corredor va de la línea de boyas verdes a la de rojas, dejando un margen hacia adentro de cada una (10 m en KM 20,2 y KM 21; 20 m en el resto), así la alarma suena antes de llegar a las boyas. Entre la KM 22 roja y la KM 23, el borde rojo hace una curva suave que pasa a 20 m de la boya Banco Sur. La alarma vale solo entre la KM 20,2 y la KM 24: río abajo de la primera y río arriba de la segunda no suena. Si se activa con el barco ya al costado, suena enseguida.</p>
@@ -11786,7 +11786,7 @@ var CP_BUOY_WATCH={'KM 20.2 VERDE':'KM 20,2 verde','KM 20.2 ROJA':'KM 20,2 roja'
 var cpBuoy={list:null,level:0,cur:null,timer:null,ring:null};
 function cpBuoyList(){
   if(!cpBuoy.list)cpBuoy.list=CP_BUOYS.filter(function(b){return CP_BUOY_WATCH[b.name]&&b.status!=='RETIRADA'&&b.status!=='FALTA';})
-    .map(function(b){return{name:CP_BUOY_WATCH[b.name],lat:b.lat,lon:b.lon,hits:0,miss:0,on:false,ack:false,last:0,r:null};});
+    .map(function(b){return{name:CP_BUOY_WATCH[b.name],lat:b.lat,lon:b.lon,hits:0,miss:0,on:false,ack:0,r:null};});
   return cpBuoy.list;
 }
 // Punto de maximo acercamiento a una boya fija: d (m), t (s), cpa (m), rel (grados, + = estribor)
@@ -11797,20 +11797,22 @@ function cpBuoyCpa(lat,lon,kt,hdg,b){
 }
 function cpBuoyCheck(lat,lon,kt,hdg){
   if(!document.body.classList.contains('chart-active'))return;
-  var now=Date.now(),worst=null;
+  var worst=null;
   cpBuoyList().forEach(function(b){
     var r=kt>=CP_BUOY_MIN_KT?cpBuoyCpa(lat,lon,kt,hdg,b):null;
     if(r&&r.t>0&&r.t<=CP_BUOY_WARN_S&&r.cpa<CP_BUOY_MARGIN_M){
-      b.hits++;b.miss=0;b.last=now;b.r=r;
+      b.hits++;b.miss=0;b.r=r;
       // 3 posiciones seguidas para avisar; 2 si faltan menos de 20 s
       if(b.hits>=(r.t<CP_BUOY_DANGER_S?2:3))b.on=true;
     }else{
       b.hits=0;b.miss++;
       if(!r||r.t<=0||b.miss>=2)b.on=false;
       else if(b.on)b.r=r;
-      if(b.ack&&now-b.last>30000)b.ack=false;// se rearma 30 s despues de zafar
     }
-    if(b.on&&!b.ack&&(!worst||b.r.t<worst.r.t))worst=b;
+    // Silenciar vale solo para el aviso tocado (b.ack = su nivel): el rojo suena aunque
+    // se haya callado el naranja, y al zafar se rearma para la proxima.
+    if(!b.on)b.ack=0;
+    else if(b.ack<(b.r.t<CP_BUOY_DANGER_S?2:1)&&(!worst||b.r.t<worst.r.t))worst=b;
   });
   if(!worst){cpBuoyClear();return;}
   cpBuoyShow(worst,worst.r.t<CP_BUOY_DANGER_S?2:1);
@@ -11819,7 +11821,7 @@ function cpBuoyShow(b,level){
   var r=b.r,bar=document.getElementById('cp-buoy-bar');
   var side=Math.abs(r.rel)<5?'por la proa':r.rel<0?'por babor':'por estribor';
   bar.className=level===2?'danger':'warn';
-  bar.innerHTML='<b>'+(level===2?'⛔':'⚠️')+' Boya '+b.name+'</b><span>'+Math.round(r.d)+' m · '+Math.round(r.t)+' s · '+side+'</span><small>Tocá para silenciar esta boya</small>';
+  bar.innerHTML='<b>'+(level===2?'⛔':'⚠️')+' Boya '+b.name+'</b><span>'+Math.round(r.d)+' m · '+Math.round(r.t)+' s · '+side+'</span><small>Tocá para silenciar este aviso</small>';
   if(cpBuoy.cur!==b||cpBuoy.level!==level){
     cpBuoyStopFx();
     cpBuoy.cur=b;cpBuoy.level=level;
@@ -11845,10 +11847,10 @@ function cpBuoyClear(){
   document.getElementById('cp-buoy-bar').className='';
 }
 function cpBuoyReset(){
-  if(cpBuoy.list)cpBuoy.list.forEach(function(b){b.hits=0;b.miss=0;b.on=false;b.ack=false;});
+  if(cpBuoy.list)cpBuoy.list.forEach(function(b){b.hits=0;b.miss=0;b.on=false;b.ack=0;});
   cpBuoyClear();
 }
-function cpBuoyAck(){if(cpBuoy.cur)cpBuoy.cur.ack=true;cpBuoyClear();}
+function cpBuoyAck(){if(cpBuoy.cur)cpBuoy.cur.ack=cpBuoy.level;cpBuoyClear();}
 // Dos tonos que suben, para no confundirla con canal/fondeo (un tono) ni con barcos (repetido)
 function cpBuoyBeep(level){
   if(!cpAudioCtx)return;
