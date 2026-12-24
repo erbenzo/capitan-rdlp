@@ -918,6 +918,8 @@ body.ls-mode #cp-cpa-bar   { top: 0 !important; }
 /* Modal Manual (v1.8.6) */
 .manual-overlay{display:none;position:fixed;inset:0;z-index:2200;background:rgba(0,0,0,.85)}
 .manual-overlay.show{display:block}
+/* v1.9.19: en horizontal la barra lateral tapaba el borde del manual */
+body.manual-on #ls-rail{display:none!important}
 .manual-overlay iframe{width:100%;height:100%;border:none;background:#04080e}
 .manual-close-btn{position:fixed;top:10px;right:10px;z-index:2201;
   width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.8);
@@ -6647,7 +6649,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   <div class="nav-section">Carta Náutica</div>
   <div class="nav-item" data-section="carta"><span class="ni">🗺️</span> Carta — Chartplotter</div>
   <div class="nav-item" data-section="ais"><span class="ni">🚢</span> Tráfico AIS</div>
-  <div class="nav-item" data-section="canal"><span class="ni">📍</span> Alarma de canal</div>
+  <div class="nav-item" data-section="canal"><span class="ni">📍</span> Canal y boyas</div>
   <div class="nav-item" data-section="pelig"><span class="ni">⚓</span> Naufragios (PELIG)</div>
   <div class="nav-item" data-section="mob"><span class="ni">🛟</span> Hombre al agua</div>
   <div class="nav-item" data-section="fondeo"><span class="ni">⚓</span> Alarma de Fondeo</div>
@@ -6680,7 +6682,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
     <p>Dashboard náutico para el Río de la Plata interior. Pensado para decidir si zarpar, navegar con GPS activo, y entender lo que está pasando en el río — todo desde el celular, en el cockpit.</p>
   </div>
 
-  <h3>¿Qué tiene la versión 1.8.6?</h3>
+  <h3>¿Qué tiene la app?</h3>
   <div class="feature-grid">
     <div class="fcard accent-blue">
       <div class="fcard-icon">📊</div>
@@ -6690,7 +6692,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
     <div class="fcard accent-green">
       <div class="fcard-icon">🗺️</div>
       <div class="fcard-title">Chartplotter con GPS</div>
-      <div class="fcard-desc">44 balizas UNEN en la carta. GPS en tiempo real con modo BARCO↑ y NORTE↑. Alarma de corredor de canal.</div>
+      <div class="fcard-desc">44 balizas UNEN en la carta. GPS en tiempo real con modo BARCO↑ y NORTE↑. Alarma de canal y aviso de boya en la proa.</div>
     </div>
     <div class="fcard accent-orange">
       <div class="fcard-icon">📅</div>
@@ -6993,7 +6995,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   <h3>Controles de la carta</h3>
   <table class="ref-table">
     <tr><th>Elemento</th><th>Qué hace</th></tr>
-    <tr><td>📊 Tablero</td><td>Vuelve al tablero principal. El AIS se pausa (se reconecta solo al volver a la carta) y la alarma de colisión se detiene. La alarma de fondeo y el Hombre al agua siguen activos, con un aviso fijo abajo. El GPS sigue activo y el track se sigue grabando.</td></tr>
+    <tr><td>📊 Tablero</td><td>Vuelve al tablero principal. El AIS se pausa (se reconecta solo al volver a la carta) y las alarmas de canal, boya y colisión se detienen. La alarma de fondeo y el Hombre al agua siguen activos, con un aviso fijo abajo. El GPS sigue activo y el track se sigue grabando.</td></tr>
     <tr><td>NORTE↑ / BARCO↑</td><td>Cambia la orientación del mapa. En <strong>BARCO↑</strong> el mapa rota con el rumbo del barco y aparece el ícono de proa fija en el centro.</td></tr>
     <tr><td>Botón PELIG</td><td>Muestra/oculta naufragios y peligros catalogados (catastro oficial SHN + radioavisos recientes). Ver sección Naufragios (PELIG).</td></tr>
     <tr><td>Boyado y balizas SHN</td><td>Además de las 44 señales UNEN, la carta muestra boyas y balizas oficiales del SHN en toda la zona con simbología IALA estándar (laterales, cardinales, aguas seguras, peligro aislado, uso especial). Siempre visibles, sin botón propio. Toca una para ver nombre y detalle.</td></tr>
@@ -7002,12 +7004,12 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
     <tr><td>Botón ⌖ (centrar)</td><td>Centra el mapa en la posición GPS actual del barco.</td></tr>
     <tr><td>Botón FONDEO</td><td>Marca el punto de fondeo y activa la alarma de garreo. Ver sección Fondeo y Colisión.</td></tr>
     <tr><td>Botón HOMBRE AL AGUA</td><td>Marca el punto donde cayó la persona y guía la vuelta. Ver sección Hombre al agua.</td></tr>
-    <tr><td>Pantalla encendida</td><td>Con la carta abierta el celular no apaga la pantalla. Si Android no lo permite (por ejemplo, con el ahorro de batería activo), aparece un cartel que lo avisa.</td></tr>
+    <tr><td>Pantalla encendida</td><td>Con la app a la vista, en la carta y en el Tablero, el celular no apaga la pantalla. Si el navegador niega el bloqueo, la app usa un método de respaldo; si fallan los dos, aparece un cartel. El método en uso se ve en Acerca de (tocando el logo).</td></tr>
     <tr><td>Mapa base</td><td>Argenmap del IGN (Instituto Geográfico Nacional).</td></tr>
     <tr><td>Tap largo en mapa</td><td>Muestra las coordenadas del punto tocado en un toast temporal. Desaparece solo.</td></tr>
     <tr><td>SOG (databar)</td><td>Velocidad sobre el fondo en knots. Número grande azul. Fuente: GPS del celular.</td></tr>
     <tr><td>COG (databar)</td><td>Rumbo sobre el fondo en grados. Fuente: GPS del celular.</td></tr>
-    <tr><td>CANAL (databar)</td><td>Indica si el barco está dentro del corredor del canal costanero. Ver sección Alarma de canal.</td></tr>
+    <tr><td>CANAL (databar)</td><td>Indica si el barco está dentro del corredor del canal costanero. Ver sección Canal y boyas.</td></tr>
   </table>
 
   <h3>Círculos concéntricos alrededor del barco</h3>
@@ -7086,8 +7088,8 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
 
 <!-- ══════════════════════════════════════ CANAL ══ -->
 <section class="section" id="s-canal">
-  <h2><span class="icon">📍</span> Alarma de canal</h2>
-  <p class="section-intro">El canal costanero del RDLP es la ruta de navegación principal entre San Isidro y San Fernando. La app monitorea si el barco está dentro del corredor y alerta cuando se sale.</p>
+  <h2><span class="icon">📍</span> Canal y boyas</h2>
+  <p class="section-intro">El canal costanero del RDLP es la ruta de navegación principal entre San Isidro y San Fernando. La app tiene dos avisos distintos: la <strong>alarma de canal</strong> (botón CANAL), que suena si el barco se sale por los costados, y el <strong>aviso de boya en la proa</strong>, que funciona siempre con la carta abierta.</p>
 
   <h3>Indicador en el databar</h3>
   <table class="ref-table">
@@ -7097,15 +7099,26 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
     <tr><td><span style="color:var(--m);font-family:var(--mn);font-weight:700">Sin alarma</span></td><td>El barco está río arriba de la KM 24 o río abajo de la KM 20,2. Ahí la app no vigila: que no suene no quiere decir que sea zona segura.</td></tr>
   </table>
 
-  <h3>Aviso de boya en la proa</h3>
-  <p class="section-intro">Con la carta abierta, la app proyecta el rumbo y la velocidad del GPS. Si en menos de 60 segundos el barco va a pasar a menos de 15 m de una boya de la franja (KM 20,2 a KM 24) o de la Banco Sur, muestra un aviso naranja. Con menos de 20 segundos pasa a rojo, con un pitido más fuerte. Se apaga al corregir el rumbo; al tocarlo se silencia solo ese aviso: si el barco sigue hacia la boya, el rojo suena igual, y si vuelve a apuntarle, avisa de nuevo. No hace falta activar CANAL. A menos de 1 nudo no avisa. El GPS del celular puede errar de 5 a 10 m y la boya se mueve con su cadena: no reemplaza mirar.</p>
-
   <h3>Botón CANAL en la carta</h3>
   <p class="section-intro">El botón flotante CANAL en la carta permite activar o desactivar el polígono del corredor y la alarma. El corredor va de la línea de boyas verdes a la de rojas, dejando un margen hacia adentro de cada una (10 m en KM 20,2 y KM 21; 20 m en el resto), así la alarma suena antes de llegar a las boyas. Entre la KM 22 roja y la KM 23, el borde rojo hace una curva suave que pasa a 20 m de la boya Banco Sur. La alarma vale solo entre la KM 20,2 y la KM 24: río abajo de la primera y río arriba de la segunda no suena. Si se activa con el barco ya al costado, suena enseguida.</p>
 
   <div class="callout callout-tip">
     <div class="callout-icon">💡</div>
     <div>La alarma es útil cuando se está haciendo bordadas largas y hay riesgo de salirse del canal sin darse cuenta. Se puede desactivar para navegación fuera del canal (ej. bajada al Delta).</div>
+  </div>
+
+  <h3>Aviso de boya en la proa</h3>
+  <p class="section-intro">Con la carta abierta, la app proyecta el rumbo y la velocidad del GPS y avisa si el barco va a pasar a menos de 15 m de una boya de la franja (KM 20,2 a KM 24) o de la Banco Sur. No hace falta activar CANAL.</p>
+  <table class="ref-table">
+    <tr><th>Aviso</th><th>Significado</th></tr>
+    <tr><td><span style="color:var(--wr);font-weight:700">⚠️ Naranja</span></td><td>Faltan menos de 60 segundos. Pitido suave. Muestra la boya, los metros, los segundos y de qué lado está.</td></tr>
+    <tr><td><span style="color:var(--dg);font-weight:700">⛔ Rojo</span></td><td>Faltan menos de 20 segundos. Pitido fuerte y repetido.</td></tr>
+    <tr><td>Tocar el aviso</td><td>Silencia solo ese aviso. Si se calla el naranja y el barco sigue hacia la boya, el rojo suena igual. Si vuelve a apuntarle más tarde, avisa de nuevo.</td></tr>
+    <tr><td>Corregir el rumbo</td><td>El aviso se apaga solo.</td></tr>
+  </table>
+  <div class="callout callout-warn">
+    <div class="callout-icon">⚠️</div>
+    <div>A menos de 1 nudo no avisa, porque el rumbo del GPS no es confiable. El GPS del celular puede errar de 5 a 10 m y la boya se mueve con su cadena. El aviso <strong>no reemplaza mirar</strong>.</div>
   </div>
 </section>
 
@@ -7440,7 +7453,7 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
   <table class="ref-table">
     <tr><th>Acción</th><th>Dónde</th><th>Qué hace</th></tr>
     <tr><td>🗺️ Carta</td><td>Header</td><td>Abre el chartplotter en pantalla completa</td></tr>
-    <tr><td>📊 Tablero</td><td>Carta</td><td>Vuelve al tablero. Pausa el AIS (reconecta al volver) y apaga las alarmas activas.</td></tr>
+    <tr><td>📊 Tablero</td><td>Carta</td><td>Vuelve al tablero. Pausa el AIS (reconecta al volver) y apaga las alarmas de canal, boya y colisión. Fondeo y Hombre al agua siguen activos.</td></tr>
     <tr><td>☀️ / 🌙 / 🔴</td><td>Header (modos)</td><td>Cambia entre modo día, noche y navegación nocturna</td></tr>
     <tr><td>🔄</td><td>Header</td><td>Actualiza todos los datos manualmente</td></tr>
     <tr><td>Logo (tap)</td><td>Header</td><td>Abre el panel "Acerca de" con versión y estado de conexión</td></tr>
@@ -7466,7 +7479,8 @@ h3{font-size:14px;font-weight:700;color:var(--p);text-transform:uppercase;letter
     <tr><td>Botón AIS <span class="tag tag-green">verde si ON</span></td><td>Activa o desactiva el tráfico AIS. El número blanco es la cantidad de barcos en la carta.</td></tr>
     <tr><td>Botón ⏺ TRACKS</td><td>Abre "Mis Tracks" — historial de derrotas grabadas</td></tr>
     <tr><td>Botón ⌖ (centrar)</td><td>Centra el mapa en la posición GPS actual</td></tr>
-    <tr><td>Botón CANAL <span class="tag tag-green">verde si ON</span></td><td>Activa o desactiva la alarma de corredor de canal (de boyas verdes a rojas, con margen)</td></tr>
+    <tr><td>Botón CANAL <span class="tag tag-green">verde si ON</span></td><td>Activa o desactiva la alarma de canal, entre la KM 20,2 y la KM 24 (de boyas verdes a rojas, con margen)</td></tr>
+    <tr><td>Aviso de boya en la proa</td><td>Automático con la carta abierta. Naranja: menos de 60 s. Rojo: menos de 20 s. Tocarlo silencia solo ese aviso</td></tr>
     <tr><td>Botón FONDEO</td><td>Marca punto de fondeo y activa alarma de garreo (radio 3/6/9/16m)</td></tr>
     <tr><td>Botón HOMBRE AL AGUA</td><td>Marca el punto de caída y muestra rumbo, distancia, tiempo y deriva estimada</td></tr>
     <tr><td>Tap en baliza</td><td>Popup con nombre, coordenadas y estado de la baliza</td></tr>
@@ -8092,8 +8106,10 @@ function openManual(){
   _manualBlobUrl=URL.createObjectURL(blob);
   frame.src=_manualBlobUrl;
   ov.classList.add('show');
+  document.body.classList.add('manual-on');
 }
 function closeManual(){
+  document.body.classList.remove('manual-on');
   document.getElementById('manualOverlay').classList.remove('show');
 }
 function openAbout(){
