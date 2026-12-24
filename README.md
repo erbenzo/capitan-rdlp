@@ -22,9 +22,13 @@ Versión V1-9-13 3/12/2026
 Versión V1-9-14 3/12/2026
 Versión V1-9-15 22/12/2026
 Versión V1-9-16 23/12/2026
-Versión V1-9-18 24/12/2026
+Versión V1-9-19 24/12/2026
 
-## 🆕 Novedades V1-9-18
+## 🆕 Novedades V1-9-19
+
+- Aviso de boya en la proa: si el rumbo pasa a menos de 15 m de una boya del Canal Costanero o de la Banco Sur.
+
+## Novedades V1-9-18
 
 - Pantalla siempre encendida también en navegadores que niegan el bloqueo, en la carta y en el Tablero.
 - Alarma de canal: solo entre KM 20,2 y KM 24; suena apenas se activa si el barco ya está al costado.
