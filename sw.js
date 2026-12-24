@@ -1,7 +1,7 @@
-// Capitan RioPla - uso sin conexion (v1.9.17)
+// Capitan RioPla - uso sin conexion (v1.9.18)
 // Guarda la app, sus librerias y la carta ya vista. NO guarda respuestas de viento,
 // marea, METAR ni radioavisos: la app maneja su propio cache y muestra su antiguedad.
-const APP = 'rdlp-app-v1917b', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
+const APP = 'rdlp-app-v1918', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',

@@ -22,9 +22,13 @@ Versión V1-9-13 3/12/2026
 Versión V1-9-14 3/12/2026
 Versión V1-9-15 22/12/2026
 Versión V1-9-16 23/12/2026
-Versión V1-9-17 24/12/2026
+Versión V1-9-18 24/12/2026
 
-## 🆕 Novedades V1-9-17
+## 🆕 Novedades V1-9-18
+
+- Pantalla siempre encendida también en navegadores que niegan el bloqueo, en la carta y en el Tablero.
+
+## Novedades V1-9-17
 
 - **Hombre al agua:** botón nuevo en la carta. Un toque marca el punto y muestra flecha, rumbo, distancia y tiempo en una franja que no tapa el mapa, con acceso al 106. Si la app se cierra, lo recupera.
 - **Deriva estimada:** salvavidas opacado y zona probable de búsqueda, con la corriente y el viento usados. Es orientativa, solo para la zona del Canal Costanero, y todavía no fue comprobada en el agua.
