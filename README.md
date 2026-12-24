@@ -10,7 +10,6 @@ Chrome muestra el banner **"Instalar Capitán RDLP"** automáticamente.
 
 Cachafaz (Keth One-off/ Albin) 
 Eduardo Benzo
-erbenzo@ifts24.edu.ar
 
 Versión V1-8-6  4/7/2026
 Versión V1-8-5 28/6/2026
