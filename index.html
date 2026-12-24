@@ -9826,8 +9826,8 @@ function cpCanalCheck(lat,lon){
   var far=cpCanalBeyond(lat,lon);
   if(far){
     cpStopAlarm();
-    v.innerHTML='<span style="color:var(--m)">--</span>';
-    st.textContent='Sin alarma: '+(far==='up'?'río arriba KM 24':'río abajo KM 20,2');
+    v.innerHTML='<span style="color:var(--m);font-size:15px">Sin alarma</span>';
+    st.textContent=far==='up'?'Río arriba KM 24':'Río abajo KM 20,2';
     st.style.color='var(--m)';
     return;
   }
