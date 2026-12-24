@@ -1,14 +1,11 @@
-// Capitan RioPla - uso sin conexion (v1.9.19)
+// Capitan RioPla - uso sin conexion (v1.9.20)
 // Guarda la app, sus librerias y la carta ya vista. NO guarda respuestas de viento,
 // marea, METAR ni radioavisos: la app maneja su propio cache y muestra su antiguedad.
-const APP = 'rdlp-app-v1919', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
-const LIBS = [
-  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-  'https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate-src.js',
-  'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'
-];
-const LIB_HOSTS = ['cdnjs.cloudflare.com', 'unpkg.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const APP = 'rdlp-app-v1920', MAP = 'rdlp-mapa-v1', MAX_TILES = 1200;
+// v1.9.20: librerias propias en lib/, no se bajan mas de CDN de terceros
+const LIBS = ['./lib/leaflet-1.9.4.css', './lib/leaflet-1.9.4.js', './lib/leaflet-rotate-0.2.8.js', './lib/chart-4.4.1.js'];
+const LIB_URLS = LIBS.map(u => new URL(u, self.location).href);
+const LIB_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const TILE_HOSTS = ['wms.ign.gob.ar', 'tiles.openseamap.org'];
 
 self.addEventListener('install', e => {
@@ -29,7 +26,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (e.request.mode === 'navigate' && u.origin === location.origin) return e.respondWith(page(e));
-  if (LIB_HOSTS.includes(u.hostname)) return e.respondWith(lib(e.request));
+  if (LIB_HOSTS.includes(u.hostname) || LIB_URLS.includes(u.href)) return e.respondWith(lib(e.request));
   if (TILE_HOSTS.includes(u.hostname)) return e.respondWith(tile(e));
 });
 

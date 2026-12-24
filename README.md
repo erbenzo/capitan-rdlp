@@ -24,8 +24,15 @@ Versión V1-9-15 22/12/2026
 Versión V1-9-16 23/12/2026
 Versión V1-9-17 24/12/2026
 Versión V1-9-19 24/12/2026
+Versión V1-9-20 24/12/2026
 
-## 🆕 Novedades V1-9-19
+## 🆕 Novedades V1-9-20 (seguridad)
+
+- **Sin intermediarios de terceros:** SHN, METAR y Norden se leen directo o por el Worker propio `rdlp-cors`. Se quitaron los 5 proxies públicos.
+- **Librerías propias:** Leaflet, leaflet-rotate y Chart.js están en `lib/` (paquetes oficiales de npm).
+- **AIS:** nombre y destino de los barcos se muestran siempre como texto.
+
+## Novedades V1-9-19
 
 - Aviso de boya en la proa: si el rumbo pasa a menos de 15 m de una boya del Canal Costanero o de la Banco Sur.
 
