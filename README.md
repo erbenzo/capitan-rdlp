@@ -22,6 +22,16 @@ Versión V1-9-13 3/12/2026
 Versión V1-9-14 3/12/2026
 Versión V1-9-15 22/12/2026
 Versión V1-9-16 23/12/2026
+Versión V1-9-17 24/12/2026
+
+## 🆕 Novedades V1-9-17
+
+- **Hombre al agua:** botón nuevo en la carta. Un toque marca el punto y muestra flecha, rumbo, distancia y tiempo en una franja que no tapa el mapa, con acceso al 106. Si la app se cierra, lo recupera.
+- **Deriva estimada:** salvavidas opacado y zona probable de búsqueda, con la corriente y el viento usados. Es orientativa, solo para la zona del Canal Costanero, y todavía no fue comprobada en el agua.
+- **Fondeo:** la alarma sigue activa al volver al Tablero y avisa si el GPS deja de dar datos.
+- **Sin conexión:** la app abre sin internet (`sw.js` nuevo), con la parte de la carta ya vista.
+- **GPS:** un corte de señal ya no activa el modo demo ni mueve el barco a una posición falsa.
+- **Pantalla:** letra Outfit en toda la app, y barco en su posición exacta en BARCO↑ horizontal.
 
 ## 🆕 Novedades V1-9-16
 
